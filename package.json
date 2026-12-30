@@ -1,0 +1,26 @@
+{
+  "name": "sih3-msbl-portal",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Redesign antarmuka Portal SIH3 Wilayah Sungai Musi–Sugihan–Banyuasin–Lemau (WS MSBL) dengan peta geospasial interaktif, monitoring hidrologi, prakiraan cuaca BMKG, dan peta Cekungan Air Tanah (CAT).",
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/dev-server.mjs",
+    "dev": "node scripts/dev-server.mjs"
+  },
+  "keywords": [
+    "sih3",
+    "msbl",
+    "hidrologi",
+    "hidrometeorologi",
+    "hidrogeologi",
+    "leaflet",
+    "geospatial",
+    "webgis",
+    "frontend-portfolio"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

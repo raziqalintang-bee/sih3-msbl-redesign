@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login Pengelola | SIH3 MSBL</title>
+  <meta name="description" content="Masuk ke sistem pengelola data SIH3 MSBL Wilayah Sungai Musi-Sugihan-Banyuasin-Lemau.">
+  <meta name="theme-color" content="#0f2a56">
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="subpage-body">
+  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+
+  <header class="site-header" id="site-header">
+    <div class="header-pill">
+      <a class="site-brand" href="index.html#top" aria-label="SIH3 MSBL — Kembali ke Beranda">
+        <img
+          src="https://sih3.bbwssumatera8.id/img/sih3_msbl.svg"
+          alt="SIH3 MSBL"
+          width="42"
+          height="42"
+          class="brand-logo"
+        >
+      </a>
+
+      <nav class="site-nav" aria-label="Navigasi Utama">
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html#top" class="nav-link">Home</a></li>
+          <li><a href="index.html#hidrologi" class="nav-link">Hidrologi</a></li>
+          <li><a href="index.html#hidrometeorologi" class="nav-link">Hidrometeorologi</a></li>
+          <li><a href="index.html#hidrogeologi" class="nav-link">Hidrogeologi</a></li>
+          <li class="nav-dropdown">
+            <button
+              class="nav-link dropdown-trigger"
+              type="button"
+              id="tentang-trigger"
+              aria-expanded="false"
+              aria-controls="tentang-menu"
+              popovertarget="tentang-menu"
+            >
+              <span>Tentang</span>
+            </button>
+            <ul id="tentang-menu" class="dropdown-list">
+              <li>
+                <a href="about.html" class="dropdown-item">
+                  <span class="dropdown-item-title">Portal SIH3 MSBL</span>
+                  <span class="dropdown-item-desc">Profil sistem informasi &amp; cakupan wilayah sungai</span>
+                </a>
+              </li>
+              <li>
+                <a href="lembaga.html" class="dropdown-item">
+                  <span class="dropdown-item-title">Lembaga Pengelola</span>
+                  <span class="dropdown-item-desc">BBWS Sumatera VIII, BMKG, Dinas PSDA &amp; BPDAS Musi</span>
+                </a>
+              </li>
+              <li>
+                <a href="sekretariat.html" class="dropdown-item">
+                  <span class="dropdown-item-title">Sekretariat</span>
+                  <span class="dropdown-item-desc">Alamat kantor pengelola &amp; kontak layanan informasi</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+
+        <div class="header-actions">
+          <button
+            class="ews-button"
+            type="button"
+            id="ews-trigger"
+            popovertarget="ews-panel"
+            aria-controls="ews-panel"
+            aria-expanded="false"
+          >
+            EWS
+          </button>
+
+          <div id="ews-panel" popover="auto" class="ews-popover" role="region" aria-label="Status Peringatan Dini EWS">
+            <div class="ews-popover-header">
+              <span class="ews-badge-safe">Status Normal</span>
+              <span class="ews-source">Early Warning System</span>
+            </div>
+            <p class="ews-popover-title">Tidak ada peringatan dini cuaca aktif.</p>
+            <p class="ews-popover-body">
+              Kondisi cuaca dan tinggi muka air di Wilayah Sungai Musi Sugihan Banyuasin Lemau terpantau aman.
+            </p>
+            <div class="ews-popover-footer">
+              <span>Sumber: BMKG Sumsel &amp; BBWS Sumatera VIII</span>
+            </div>
+          </div>
+
+          <button
+            class="menu-button"
+            type="button"
+            id="menu-button"
+            popovertarget="site-menu"
+            popovertargetaction="toggle"
+            aria-controls="site-menu"
+            aria-expanded="false"
+          >
+            <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 7h16"/>
+              <path d="M4 12h16"/>
+              <path d="M4 17h16"/>
+            </svg>
+            <span>Menu</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="login-main">
+    <section class="login-card" aria-labelledby="login-heading">
+      <span class="login-badge">Akses Pengelola Data</span>
+      <h1 id="login-heading">Login</h1>
+      <p class="login-subtitle">
+        Masuk ke sistem pengelola data SIH3 MSBL untuk mengelola informasi hidrologi, hidrometeorologi, dan hidrogeologi.
+      </p>
+
+      <form id="admin-login-form" class="login-form" novalidate>
+        <div class="form-field">
+          <label for="login-username">Username</label>
+          <input
+            id="login-username"
+            name="username"
+            type="text"
+            class="form-input"
+            placeholder="Masukkan username"
+            autocomplete="username"
+            required
+          >
+        </div>
+
+        <div class="form-field">
+          <label for="login-password">Password</label>
+          <div class="password-wrap">
+            <input
+              id="login-password"
+              name="password"
+              type="password"
+              class="form-input"
+              placeholder="Masukkan password"
+              autocomplete="current-password"
+              required
+            >
+            <button
+              type="button"
+              id="toggle-password"
+              class="password-toggle"
+              aria-label="Tampilkan password"
+              aria-pressed="false"
+            >
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 10s3.2-5.5 8-5.5S18 10 18 10s-3.2 5.5-8 5.5S2 10 2 10z"/>
+                <circle cx="10" cy="10" r="2.25"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="login-feedback" class="login-feedback" role="status" aria-live="polite" hidden></div>
+
+        <button type="submit" id="login-submit" class="login-submit" disabled>
+          Login
+        </button>
+      </form>
+
+      <div class="login-back-link">
+        <a href="index.html">← Kembali ke Beranda</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-topline" aria-hidden="true"></div>
+    <div class="section-container">
+      <div class="footer-bottom">
+        <p class="footer-copy">
+          SIH3 MSBL &copy; 2026 — Sistem Informasi Hidrologi, Hidrometeorologi, dan Hidrogeologi
+        </p>
+        <div class="footer-bottom-links">
+          <a href="about.html">Tentang</a>
+          <a href="sekretariat.html">Sekretariat</a>
+          <a href="index.html">Beranda</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="assets/js/app.js"></script>
+  <script type="module" src="assets/js/login.js"></script>
+</body>
+</html>

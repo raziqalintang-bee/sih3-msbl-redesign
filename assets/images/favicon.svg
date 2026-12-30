@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="SIH3 MSBL">
+  <defs>
+    <linearGradient id="shieldBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f2a56"/>
+      <stop offset="100%" stop-color="#173970"/>
+    </linearGradient>
+    <linearGradient id="waterGold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f3b73f"/>
+      <stop offset="100%" stop-color="#f7a800"/>
+    </linearGradient>
+  </defs>
+  <path d="M32 4 54 12v18c0 14.5-9.2 24.4-22 30C19.2 54.4 10 44.5 10 30V12L32 4Z" fill="url(#shieldBg)" stroke="#e8a829" stroke-width="2.5"/>
+  <path d="M32 16c-6 8.2-10 13.4-10 18.4a10 10 0 0 0 20 0C42 29.4 38 24.2 32 16Z" fill="#38bdf8" fill-opacity="0.92"/>
+  <path d="M18 42.5c3.4 2.4 7.2 2.4 10.6 0 3.4-2.4 7.2-2.4 10.6 0 2.1 1.5 4.4 2.1 6.8 1.9" fill="none" stroke="url(#waterGold)" stroke-width="3.2" stroke-linecap="round"/>
+</svg>

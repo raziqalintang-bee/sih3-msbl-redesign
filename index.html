@@ -1,0 +1,922 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SIH3 MSBL — Sistem Informasi Hidrologi, Hidrometeorologi, dan Hidrogeologi WS MSBL</title>
+  <meta name="description" content="Portal Sistem Informasi Hidrologi, Hidrometeorologi, dan Hidrogeologi Wilayah Sungai Musi Sugihan Banyuasin Lemau (WS MSBL).">
+  <meta name="theme-color" content="#0f2a56">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:title" content="SIH3 MSBL — Portal Informasi Sumber Daya Air WS MSBL">
+  <meta property="og:description" content="Portal Sistem Informasi Hidrologi, Hidrometeorologi, dan Hidrogeologi Wilayah Sungai Musi–Sugihan–Banyuasin–Lemau (79 pos pantau, 22 sungai, 39 DAS, 12 CAT).">
+  <meta property="og:image" content="assets/images/hero-bg.jpg">
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  >
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+
+  <!-- Floating White Capsule Navbar SIH3 MSBL -->
+  <header class="site-header" id="site-header">
+    <div class="header-pill">
+      <a class="site-brand" href="#top" aria-label="SIH3 MSBL — Kembali ke Beranda">
+        <img
+          src="https://sih3.bbwssumatera8.id/img/sih3_msbl.svg"
+          alt="SIH3 MSBL"
+          width="42"
+          height="42"
+          class="brand-logo"
+        >
+      </a>
+
+      <nav class="site-nav" aria-label="Navigasi Utama">
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li>
+            <a href="#top" class="nav-link" aria-current="page">Home</a>
+          </li>
+          <li>
+            <a href="#hidrologi" class="nav-link">Hidrologi</a>
+          </li>
+          <li>
+            <a href="#hidrometeorologi" class="nav-link">Hidrometeorologi</a>
+          </li>
+          <li>
+            <a href="#hidrogeologi" class="nav-link">Hidrogeologi</a>
+          </li>
+          <li class="nav-dropdown">
+            <button
+              class="nav-link dropdown-trigger"
+              type="button"
+              id="tentang-trigger"
+              aria-expanded="false"
+              aria-controls="tentang-menu"
+              popovertarget="tentang-menu"
+            >
+              <span>Tentang</span>
+            </button>
+            <ul id="tentang-menu" class="dropdown-list">
+              <li>
+                <a href="about.html" class="dropdown-item">
+                  <span class="dropdown-item-title">Portal SIH3 MSBL</span>
+                  <span class="dropdown-item-desc">Profil sistem informasi &amp; cakupan wilayah sungai</span>
+                </a>
+              </li>
+              <li>
+                <a href="lembaga.html" class="dropdown-item">
+                  <span class="dropdown-item-title">Lembaga Pengelola</span>
+                  <span class="dropdown-item-desc">BBWS Sumatera VIII, BMKG, Dinas PSDA &amp; BPDAS Musi</span>
+                </a>
+              </li>
+              <li>
+                <a href="sekretariat.html" class="dropdown-item">
+                  <span class="dropdown-item-title">Sekretariat</span>
+                  <span class="dropdown-item-desc">Alamat kantor pengelola &amp; kontak layanan informasi</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+
+        <div class="header-actions">
+          <button
+            class="ews-button"
+            type="button"
+            id="ews-trigger"
+            popovertarget="ews-panel"
+            aria-controls="ews-panel"
+            aria-expanded="false"
+          >
+            EWS
+          </button>
+
+          <div id="ews-panel" popover="auto" class="ews-popover" role="region" aria-label="Status Peringatan Dini EWS">
+            <div class="ews-popover-header">
+              <span class="ews-badge-safe">Status Normal</span>
+              <span class="ews-source">Early Warning System</span>
+            </div>
+            <p class="ews-popover-title">Tidak ada peringatan dini cuaca aktif.</p>
+            <p class="ews-popover-body">
+              Kondisi cuaca dan tinggi muka air di Wilayah Sungai Musi Sugihan Banyuasin Lemau terpantau aman.
+            </p>
+            <div class="ews-popover-footer">
+              <span>Sumber: BMKG Sumsel &amp; BBWS Sumatera VIII</span>
+            </div>
+          </div>
+
+          <button
+            class="menu-button"
+            type="button"
+            id="menu-button"
+            popovertarget="site-menu"
+            popovertargetaction="toggle"
+            aria-controls="site-menu"
+            aria-expanded="false"
+          >
+            <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 7h16"/>
+              <path d="M4 12h16"/>
+              <path d="M4 17h16"/>
+            </svg>
+            <span>Menu</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section id="top" class="hero" aria-labelledby="hero-heading">
+      <div class="hero-media" aria-hidden="true">
+        <img
+          src="assets/images/hero-bg.jpg"
+          alt=""
+          width="2000"
+          height="1127"
+          fetchpriority="high"
+          class="hero-bg-image"
+        >
+        <div class="hero-scrim"></div>
+      </div>
+
+      <div class="hero-container">
+        <div class="hero-content">
+          <h1 id="hero-heading" class="hero-title">
+            <span class="hero-title-white">SIH3</span>
+            <span class="hero-title-gold">MSBL</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Sistem Informasi Hidrologi, Hidrometeorologi, &amp; Hidrogeologi
+            <span>Wilayah Sungai Musi Sugihan Banyuasin Lemau (WS MSBL)</span>
+          </p>
+
+          <div class="hero-actions">
+            <a href="#map-container" class="btn-primary">
+              <span>Peta Monitoring</span>
+              <svg class="btn-arrow-down" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8 3.25v9.5"/>
+                <path d="m4.5 9.25 3.5 3.5 3.5-3.5"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Peta Geospasial Interaktif SIH3 -->
+    <section id="map-container" class="map-section" aria-label="Peta Geospasial SIH3">
+      <!-- Bar Kontrol & Filter Terpadu -->
+      <div class="map-toolbar">
+        <div class="map-toolbar-inner">
+          <!-- Kiri: Pencarian Pos & Indikator Jumlah Aktif -->
+          <div class="map-search-group">
+            <div class="map-search-box">
+              <svg class="search-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="8.75" cy="8.75" r="5.75"/>
+                <path d="m13 13 4 4"/>
+              </svg>
+              <input
+                type="search"
+                id="map-search-input"
+                class="map-search-input"
+                placeholder="Cari nama pos, sungai, lokasi, atau kode..."
+                aria-label="Cari pos pantau hidrologi"
+                autocomplete="off"
+              >
+              <button
+                type="button"
+                id="map-search-clear"
+                class="map-search-clear"
+                aria-label="Bersihkan pencarian"
+                hidden
+              >
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                  <path d="M4 4l8 8M12 4l-8 8"/>
+                </svg>
+              </button>
+
+              <!-- Hasil saran cepat pencarian -->
+              <ul id="map-search-results" class="map-search-results" hidden></ul>
+            </div>
+
+            <div class="map-summary-meta" aria-live="polite">
+              <span class="map-count-pill">
+                <strong id="map-visible-count">79</strong>
+                <span>/ 79 Pos</span>
+              </span>
+              <button type="button" id="map-reset-filters" class="map-reset-btn" hidden>
+                Reset Filter
+              </button>
+            </div>
+          </div>
+
+          <!-- Kanan: Filter Layer Peta (Tipe Pos, Sungai, DAS) -->
+          <div class="map-filters-group" role="group" aria-label="Filter Layer Peta">
+            <span class="filter-group-label">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 4.5h14l-5.5 6.2v4.5l-3 1.3v-5.8L3 4.5z"/>
+              </svg>
+              <span>Filter Layer:</span>
+            </span>
+
+            <!-- 1. Filter Tipe Pos -->
+            <button
+              type="button"
+              id="filter-type-btn"
+              class="filter-btn"
+              popovertarget="filter-type-popover"
+              aria-controls="filter-type-popover"
+              aria-expanded="false"
+            >
+              <span id="filter-type-label">Tipe Pos</span>
+              <svg class="filter-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m4 6 4 4 4-4"/>
+              </svg>
+            </button>
+            <div id="filter-type-popover" popover="auto" class="map-filter-popover map-filter-popover--types">
+              <div class="filter-popover-head">
+                <span>Tipe Pos Pantau</span>
+                <button type="button" id="type-select-all" class="filter-mini-action">Pilih Semua</button>
+              </div>
+              <div class="type-checkbox-list">
+                <label class="type-check-row">
+                  <input type="checkbox" value="AWLR" checked data-station-type>
+                  <span class="marker-swatch marker-swatch--awlr" aria-hidden="true"></span>
+                  <span class="type-check-name">Pos Duga Air (AWLR)</span>
+                  <span class="type-check-count">45</span>
+                </label>
+                <label class="type-check-row">
+                  <input type="checkbox" value="ARR" checked data-station-type>
+                  <span class="marker-swatch marker-swatch--arr" aria-hidden="true"></span>
+                  <span class="type-check-name">Pos Curah Hujan (ARR)</span>
+                  <span class="type-check-count">33</span>
+                </label>
+                <label class="type-check-row">
+                  <input type="checkbox" value="AWS" checked data-station-type>
+                  <span class="marker-swatch marker-swatch--aws" aria-hidden="true"></span>
+                  <span class="type-check-name">Pos Klimatologi (AWS)</span>
+                  <span class="type-check-count">1</span>
+                </label>
+                <label class="type-check-row is-empty">
+                  <input type="checkbox" value="GWL" checked data-station-type>
+                  <span class="marker-swatch marker-swatch--gwl" aria-hidden="true"></span>
+                  <span class="type-check-name">Sumur Pantau (GWL)</span>
+                  <span class="type-check-count">0</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- 2. Filter Sungai (22) -->
+            <button
+              type="button"
+              id="filter-river-btn"
+              class="filter-btn"
+              popovertarget="filter-river-popover"
+              aria-controls="filter-river-popover"
+              aria-expanded="false"
+            >
+              <span id="filter-river-label">Sungai (22)</span>
+              <svg class="filter-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m4 6 4 4 4-4"/>
+              </svg>
+            </button>
+            <div id="filter-river-popover" popover="auto" class="map-filter-popover map-filter-popover--list">
+              <div class="filter-popover-search-wrap">
+                <input
+                  type="search"
+                  id="river-filter-search"
+                  class="filter-popover-search"
+                  placeholder="Filter nama sungai..."
+                  aria-label="Filter daftar sungai"
+                  autocomplete="off"
+                >
+              </div>
+              <div id="river-options-list" class="filter-options-scroll"></div>
+            </div>
+
+            <!-- 3. Filter DAS (39 Wilayah) -->
+            <button
+              type="button"
+              id="filter-das-btn"
+              class="filter-btn"
+              popovertarget="filter-das-popover"
+              aria-controls="filter-das-popover"
+              aria-expanded="false"
+            >
+              <span id="filter-das-label">DAS (39)</span>
+              <svg class="filter-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m4 6 4 4 4-4"/>
+              </svg>
+            </button>
+            <div id="filter-das-popover" popover="auto" class="map-filter-popover map-filter-popover--list">
+              <div class="filter-popover-search-wrap">
+                <input
+                  type="search"
+                  id="das-filter-search"
+                  class="filter-popover-search"
+                  placeholder="Cari dari 39 wilayah DAS..."
+                  aria-label="Filter daftar wilayah DAS"
+                  autocomplete="off"
+                >
+              </div>
+              <div id="das-options-list" class="filter-options-scroll"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kanvas Peta Leaflet WS MSBL -->
+      <div class="map-canvas-wrap">
+        <div
+          id="ws-map"
+          class="ws-map"
+          role="region"
+          aria-label="Peta Interaktif Pos Hidrologi dan Batas DAS WS MSBL"
+          tabindex="0"
+        ></div>
+
+        <!-- Tombol Reset Tampilan WS MSBL di Sudut Kanan Atas -->
+        <div class="map-top-controls">
+          <button
+            type="button"
+            id="map-fit-ws"
+            class="map-utility-btn"
+            aria-label="Reset tampilan ke seluruh Wilayah Sungai MSBL"
+            title="Reset tampilan WS MSBL"
+          >
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3.5 7V3.5H7"/>
+              <path d="M13 3.5h3.5V7"/>
+              <path d="M16.5 13v3.5H13"/>
+              <path d="M7 16.5H3.5V13"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Legenda Ringkas Sudut Kiri Bawah -->
+        <div class="map-legend" id="map-legend">
+          <button
+            type="button"
+            id="map-legend-toggle"
+            class="map-legend-header"
+            aria-expanded="true"
+            aria-controls="map-legend-body"
+          >
+            <span>Legenda Peta</span>
+            <svg class="legend-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m4 6 4 4 4-4"/>
+            </svg>
+          </button>
+          <div id="map-legend-body" class="map-legend-body">
+            <div class="legend-item">
+              <span class="marker-swatch marker-swatch--awlr" aria-hidden="true"></span>
+              <span>Pos Duga Air (AWLR)</span>
+              <strong>45</strong>
+            </div>
+            <div class="legend-item">
+              <span class="marker-swatch marker-swatch--arr" aria-hidden="true"></span>
+              <span>Pos Curah Hujan (ARR)</span>
+              <strong>33</strong>
+            </div>
+            <div class="legend-item">
+              <span class="marker-swatch marker-swatch--aws" aria-hidden="true"></span>
+              <span>Pos Klimatologi (AWS)</span>
+              <strong>1</strong>
+            </div>
+            <div class="legend-item">
+              <span class="das-swatch" aria-hidden="true"></span>
+              <span>Batas Wilayah DAS</span>
+              <strong>39</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tombol Kunci/Aktifkan Scroll Zoom Peta (Mencegah Scroll Halaman Tersangkut) -->
+        <div class="map-interaction-bar">
+          <button type="button" id="map-lock-toggle" class="map-lock-pill" aria-pressed="false">
+            <svg class="lock-icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3.5" y="8" width="11" height="7.5" rx="1.75"/>
+              <path d="M6 8V5.5a3 3 0 0 1 6 0V8"/>
+            </svg>
+            <span id="map-lock-text">Klik peta untuk mengaktifkan zoom &amp; geser</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Berita Kegiatan (BBWS Sumatera VIII & BMKG Sumsel) -->
+    <section id="berita-kegiatan" class="news-section" aria-labelledby="news-heading">
+      <div class="section-container">
+        <div class="section-header-row">
+          <div class="section-heading-group">
+            <span class="section-eyebrow">Berita &amp; Dokumentasi</span>
+            <h2 id="news-heading" class="section-title">Berita Kegiatan</h2>
+            <p class="section-desc">
+              Informasi kegiatan pemantauan sumber daya air, operasi jaringan pos hidrologi, dan pemutakhiran cuaca dari BBWS Sumatera VIII serta BMKG Sumatera Selatan.
+            </p>
+          </div>
+
+          <div class="news-filter-tabs" role="group" aria-label="Filter sumber berita kegiatan">
+            <button type="button" class="news-tab is-active" data-news-source="ALL" aria-pressed="true">
+              Semua
+            </button>
+            <button type="button" class="news-tab" data-news-source="BBWS" aria-pressed="false">
+              BBWS Sumatera VIII
+            </button>
+            <button type="button" class="news-tab" data-news-source="BMKG" aria-pressed="false">
+              BMKG Sumsel
+            </button>
+          </div>
+        </div>
+
+        <div id="news-grid" class="news-grid" aria-live="polite"></div>
+
+        <div class="news-footer-bar">
+          <p class="news-source-note">
+            Menampilkan <strong id="news-count">0</strong> publikasi kegiatan terbaru dari portal walidata BBWS Sumatera VIII dan BMKG Sumatera Selatan.
+          </p>
+          <div class="news-external-links">
+            <a href="https://sda.pu.go.id/balai/bbwssumatera8/berita" target="_blank" rel="noopener noreferrer" class="news-ext-link">
+              <span>Arsip BBWS Sumatera VIII</span>
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 11 11 5"/>
+                <path d="M6 5h5v5"/>
+              </svg>
+            </a>
+            <a href="https://www.bmkg.go.id" target="_blank" rel="noopener noreferrer" class="news-ext-link">
+              <span>Portal BMKG</span>
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 11 11 5"/>
+                <path d="M6 5h5v5"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Dialog Pembaca Detail Berita -->
+      <dialog id="news-dialog" class="news-dialog" closedby="any" aria-labelledby="news-dialog-title">
+        <div class="news-dialog-inner">
+          <div class="news-dialog-topbar">
+            <div class="news-dialog-meta">
+              <span id="news-dialog-badge" class="news-badge"></span>
+              <time id="news-dialog-date" class="news-date"></time>
+            </div>
+            <form method="dialog">
+              <button type="submit" class="news-dialog-close" aria-label="Tutup detail berita" autofocus>
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                  <path d="M5 5l10 10M15 5 5 15"/>
+                </svg>
+              </button>
+            </form>
+          </div>
+
+          <img id="news-dialog-img" class="news-dialog-image" src="" alt="" width="1280" height="720">
+
+          <div class="news-dialog-content">
+            <h2 id="news-dialog-title" class="news-dialog-title"></h2>
+            <p id="news-dialog-location" class="news-dialog-location"></p>
+            <div id="news-dialog-body" class="news-dialog-body"></div>
+          </div>
+
+          <div class="news-dialog-footer">
+            <span id="news-dialog-source-label" class="news-dialog-source"></span>
+            <form method="dialog">
+              <button type="submit" class="news-dialog-done-btn">Tutup</button>
+            </form>
+          </div>
+        </div>
+      </dialog>
+    </section>
+
+    <!-- Pilar 1: Monitoring Hidrologi (#hidrologi) -->
+    <section id="hidrologi" class="h3-section h3-section--subtle" aria-labelledby="hidrologi-heading">
+      <div class="section-container">
+        <div class="section-header-row">
+          <div class="section-heading-group">
+            <span class="section-eyebrow">Real-time Monitoring</span>
+            <h2 id="hidrologi-heading" class="section-title">Monitoring Hidrologi</h2>
+            <p class="section-desc">
+              Data curah hujan, tinggi muka air, dan stasiun cuaca otomatis pada jaringan 79 pos pantau Wilayah Sungai MSBL.
+            </p>
+          </div>
+
+          <div class="hydro-status-summary" aria-label="Ringkasan status jaringan pos">
+            <span class="status-pill status-pill--normal">
+              <span class="status-dot status-dot--normal" aria-hidden="true"></span>
+              <span>Normal</span>
+            </span>
+            <span class="status-pill status-pill--waspada">
+              <span class="status-dot status-dot--waspada" aria-hidden="true"></span>
+              <span>Waspada</span>
+            </span>
+            <span class="status-pill status-pill--siaga">
+              <span class="status-dot status-dot--siaga" aria-hidden="true"></span>
+              <span>Siaga</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Bar Filter Kategori Pos & Pencarian -->
+        <div class="hydro-controls">
+          <div class="hydro-tabs" role="group" aria-label="Filter tipe pos hidrologi">
+            <button type="button" class="hydro-tab is-active" data-hydro-type="ALL" aria-pressed="true">
+              <span>Semua</span>
+              <span class="hydro-tab-count" id="hydro-count-all">79</span>
+            </button>
+            <button type="button" class="hydro-tab" data-hydro-type="ARR" aria-pressed="false">
+              <span class="marker-swatch marker-swatch--arr" aria-hidden="true"></span>
+              <span>Pos Hujan (ARR)</span>
+              <span class="hydro-tab-count" id="hydro-count-arr">33</span>
+            </button>
+            <button type="button" class="hydro-tab" data-hydro-type="AWLR" aria-pressed="false">
+              <span class="marker-swatch marker-swatch--awlr" aria-hidden="true"></span>
+              <span>Pos Duga Air (AWLR)</span>
+              <span class="hydro-tab-count" id="hydro-count-awlr">45</span>
+            </button>
+            <button type="button" class="hydro-tab" data-hydro-type="AWS" aria-pressed="false">
+              <span class="marker-swatch marker-swatch--aws" aria-hidden="true"></span>
+              <span>Pos AWS</span>
+              <span class="hydro-tab-count" id="hydro-count-aws">1</span>
+            </button>
+          </div>
+
+          <div class="hydro-search-wrap">
+            <svg class="search-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="8.75" cy="8.75" r="5.75"/>
+              <path d="m13 13 4 4"/>
+            </svg>
+            <input
+              type="search"
+              id="hydro-search-input"
+              class="hydro-search-input"
+              placeholder="Cari pos, sungai, atau kabupaten..."
+              aria-label="Cari stasiun monitoring hidrologi"
+              autocomplete="off"
+            >
+          </div>
+        </div>
+
+        <div id="hydro-grid" class="hydro-grid" aria-live="polite"></div>
+
+        <div class="hydro-footer-bar">
+          <p class="hydro-meta-note" id="hydro-showing-note">
+            Menampilkan <strong>8</strong> dari <strong>79</strong> pos terdaftar. Pratinjau telemetri siap disambungkan ke API real-time SIH3.
+          </p>
+          <button type="button" id="hydro-load-more" class="hydro-more-btn">
+            Tampilkan Lebih Banyak
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pilar 2: Hidrometeorologi / Prakiraan Cuaca (#hidrometeorologi) -->
+    <section id="hidrometeorologi" class="h3-section h3-section--white" aria-labelledby="hidrometeo-heading">
+      <div class="section-container">
+        <div class="section-header-row">
+          <div class="section-heading-group">
+            <span class="section-eyebrow">BMKG Sumsel</span>
+            <h2 id="hidrometeo-heading" class="section-title">Prakiraan Cuaca Kabupaten / Kota</h2>
+            <p class="section-desc">
+              Pemantauan citra satelit, peta angin lapisan 3.000 feet, dan prakiraan cuaca wilayah Sumatera Selatan &amp; sekitarnya.
+            </p>
+          </div>
+
+          <div class="meteo-updated-pill" aria-label="Waktu pembaruan prakiraan cuaca">
+            <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="9" cy="9" r="7"/>
+              <path d="M9 5v4l2.5 1.5"/>
+            </svg>
+            <span>Diperbarui: <strong id="meteo-updated-time">22 Des 2026 · 13:30 WIB</strong></span>
+          </div>
+        </div>
+
+        <!-- 2 Kartu Citra Resmi BMKG (Dapat Diperbesar via Lightbox Dialog) -->
+        <div class="bmkg-imagery-grid">
+          <article class="bmkg-image-card">
+            <div class="bmkg-card-head">
+              <div>
+                <h3 class="bmkg-card-title">Potensi Hujan</h3>
+                <p class="bmkg-card-sub">Citra Satelit Himawari — BMKG</p>
+              </div>
+              <button
+                type="button"
+                class="bmkg-zoom-btn"
+                data-zoom-img="https://inderaja.bmkg.go.id/IMAGE/HIMA/H08_RP_Indonesia.png"
+                data-zoom-title="Potensi Hujan — Citra Himawari BMKG"
+                data-zoom-caption="Sebaran potensi pertumbuhan awan hujan wilayah Indonesia (Sumber: BMKG)"
+              >
+                <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="8" cy="8" r="5"/>
+                  <path d="m12 12 3.5 3.5"/>
+                  <path d="M8 6v4M6 8h4"/>
+                </svg>
+                <span>Perbesar</span>
+              </button>
+            </div>
+            <button
+              type="button"
+              class="bmkg-figure-trigger"
+              data-zoom-img="https://inderaja.bmkg.go.id/IMAGE/HIMA/H08_RP_Indonesia.png"
+              data-zoom-title="Potensi Hujan — Citra Himawari BMKG"
+              data-zoom-caption="Sebaran potensi pertumbuhan awan hujan wilayah Indonesia (Sumber: BMKG)"
+              aria-label="Perbesar Citra Satelit Himawari BMKG"
+            >
+              <img
+                src="https://inderaja.bmkg.go.id/IMAGE/HIMA/H08_RP_Indonesia.png"
+                alt="Citra Himawari BMKG Indonesia"
+                loading="lazy"
+                width="1000"
+                height="625"
+              >
+            </button>
+          </article>
+
+          <article class="bmkg-image-card">
+            <div class="bmkg-card-head">
+              <div>
+                <h3 class="bmkg-card-title">Prakiraan Angin Lapisan 3000 feet</h3>
+                <p class="bmkg-card-sub">Peta Streamline Angin — BMKG</p>
+              </div>
+              <button
+                type="button"
+                class="bmkg-zoom-btn"
+                data-zoom-img="https://dataweb.bmkg.go.id/cuaca/angin/streamline-d10.jpg"
+                data-zoom-title="Prakiraan Angin Lapisan 3000 feet — BMKG"
+                data-zoom-caption="Peta analisis pola arah dan kecepatan angin lapisan 3.000 feet (Sumber: BMKG)"
+              >
+                <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="8" cy="8" r="5"/>
+                  <path d="m12 12 3.5 3.5"/>
+                  <path d="M8 6v4M6 8h4"/>
+                </svg>
+                <span>Perbesar</span>
+              </button>
+            </div>
+            <button
+              type="button"
+              class="bmkg-figure-trigger"
+              data-zoom-img="https://dataweb.bmkg.go.id/cuaca/angin/streamline-d10.jpg"
+              data-zoom-title="Prakiraan Angin Lapisan 3000 feet — BMKG"
+              data-zoom-caption="Peta analisis pola arah dan kecepatan angin lapisan 3.000 feet (Sumber: BMKG)"
+              aria-label="Perbesar Peta Streamline Angin 3000 feet BMKG"
+            >
+              <img
+                src="https://dataweb.bmkg.go.id/cuaca/angin/streamline-d10.jpg"
+                alt="Peta streamline angin BMKG"
+                loading="lazy"
+                width="1000"
+                height="625"
+              >
+            </button>
+          </article>
+        </div>
+
+        <!-- Prakiraan Cuaca 17 Kabupaten / Kota Sumatera Selatan -->
+        <div class="forecast-block">
+          <div class="forecast-toolbar">
+            <div class="forecast-title-wrap">
+              <h3 class="forecast-subtitle">Prakiraan 17 Kabupaten / Kota Sumatera Selatan</h3>
+              <p class="forecast-caption">Pratinjau struktur prakiraan harian — siap terhubung langsung ke umpan data BMKG Sumsel.</p>
+            </div>
+
+            <div class="forecast-controls">
+              <div class="period-tabs" role="group" aria-label="Pilih periode waktu prakiraan cuaca">
+                <button type="button" class="period-tab" data-weather-period="pagi" aria-pressed="false">Pagi</button>
+                <button type="button" class="period-tab is-active" data-weather-period="siang" aria-pressed="true">Siang</button>
+                <button type="button" class="period-tab" data-weather-period="malam" aria-pressed="false">Malam</button>
+                <button type="button" class="period-tab" data-weather-period="dini" aria-pressed="false">Dini Hari</button>
+              </div>
+              <div class="forecast-search-wrap">
+                <svg class="search-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="8.75" cy="8.75" r="5.75"/>
+                  <path d="m13 13 4 4"/>
+                </svg>
+                <input
+                  type="search"
+                  id="forecast-search-input"
+                  class="hydro-search-input"
+                  placeholder="Cari kabupaten / kota..."
+                  aria-label="Cari prakiraan cuaca kabupaten atau kota"
+                  autocomplete="off"
+                >
+              </div>
+            </div>
+          </div>
+
+          <div id="forecast-grid" class="forecast-grid" aria-live="polite"></div>
+
+          <div class="hydro-footer-bar">
+            <p class="hydro-meta-note" id="forecast-showing-note">
+              Menampilkan <strong>8</strong> dari <strong>17</strong> kabupaten/kota Sumatera Selatan.
+            </p>
+            <button type="button" id="forecast-toggle-more" class="hydro-more-btn">
+              Tampilkan Lebih Banyak (9 lagi)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Native Lightbox <dialog> untuk Memperbesar Citra BMKG -->
+      <dialog id="bmkg-lightbox" class="bmkg-lightbox" closedby="any" aria-labelledby="bmkg-lightbox-title">
+        <div class="bmkg-lightbox-inner">
+          <div class="bmkg-lightbox-head">
+            <div>
+              <h2 id="bmkg-lightbox-title" class="bmkg-lightbox-title">Citra BMKG</h2>
+              <p id="bmkg-lightbox-caption" class="bmkg-lightbox-caption"></p>
+            </div>
+            <form method="dialog">
+              <button type="submit" class="news-dialog-close" aria-label="Tutup tampilan perbesaran" autofocus>
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                  <path d="M5 5l10 10M15 5 5 15"/>
+                </svg>
+              </button>
+            </form>
+          </div>
+          <div class="bmkg-lightbox-stage">
+            <img id="bmkg-lightbox-img" src="" alt="">
+          </div>
+        </div>
+      </dialog>
+    </section>
+
+    <!-- Pilar 3: Hidrogeologi / Cekungan Air Tanah (#hidrogeologi) -->
+    <section id="hidrogeologi" class="h3-section h3-section--subtle" aria-labelledby="hidrogeo-heading">
+      <div class="section-container">
+        <div class="section-header-row">
+          <div class="section-heading-group">
+            <span class="section-eyebrow">Data CAT</span>
+            <h2 id="hidrogeo-heading" class="section-title">Cekungan Air Tanah</h2>
+            <p class="section-desc">
+              Peta wilayah Cekungan Air Tanah dari data shapefile CAT Sumatera Selatan. Pilih area pada peta atau daftar di samping untuk melihat nama dan luas wilayah CAT.
+            </p>
+          </div>
+        </div>
+
+        <div class="cat-workspace">
+          <!-- Peta Interaktif 12 Wilayah CAT -->
+          <div class="cat-map-card">
+            <div class="cat-card-header">
+              <div class="cat-card-title-wrap">
+                <strong id="cat-total-label">12 wilayah Cekungan Air Tanah</strong>
+                <span class="cat-selected-chip" id="cat-selected-chip" hidden></span>
+              </div>
+              <div class="cat-card-legend">
+                <span class="cat-legend-item">
+                  <span class="cat-swatch" aria-hidden="true"></span>
+                  <span>Cekungan Air Tanah</span>
+                </span>
+                <button
+                  type="button"
+                  id="cat-fit-all"
+                  class="cat-reset-btn"
+                  aria-label="Reset tampilan seluruh peta CAT"
+                >
+                  Reset Peta
+                </button>
+              </div>
+            </div>
+
+            <div class="cat-map-canvas-wrap">
+              <div
+                id="cat-map"
+                class="cat-map"
+                role="region"
+                aria-label="Peta Wilayah Cekungan Air Tanah Sumatera Selatan"
+                tabindex="0"
+              ></div>
+
+              <div class="map-interaction-bar">
+                <button type="button" id="cat-lock-toggle" class="map-lock-pill" aria-pressed="false">
+                  <svg class="lock-icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3.5" y="8" width="11" height="7.5" rx="1.75"/>
+                    <path d="M6 8V5.5a3 3 0 0 1 6 0V8"/>
+                  </svg>
+                  <span id="cat-lock-text">Klik peta untuk mengaktifkan zoom &amp; geser</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Daftar Pilih Cepat 12 Wilayah CAT -->
+          <aside class="cat-directory-card" aria-label="Daftar 12 wilayah Cekungan Air Tanah">
+            <div class="cat-directory-head">
+              <h3>Daftar Wilayah CAT</h3>
+              <span>12 Wilayah</span>
+            </div>
+            <div id="cat-directory-list" class="cat-directory-list"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER RESMI SIH3 MSBL -->
+  <footer class="site-footer">
+    <div class="footer-topline" aria-hidden="true"></div>
+    <div class="section-container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a href="index.html#top" class="footer-wordmark">
+            <span>SIH3</span> <span class="footer-wordmark-gold">MSBL</span>
+          </a>
+          <p class="footer-desc">
+            Sistem Informasi Hidrologi, Hidrometeorologi, dan Hidrogeologi Wilayah Sungai Musi – Sugihan – Banyuasin – Lemau (WS MSBL), Sumatera Selatan.
+          </p>
+          <div class="footer-partner-logos" aria-label="Empat Lembaga Pengelola SIH3 MSBL">
+            <a href="lembaga.html" class="footer-logo-chip" title="BBWS Sumatera VIII">
+              <img src="https://sih3.bbwssumatera8.id/img/logo-pu.png" alt="Logo Kementerian PU" width="26" height="26" loading="lazy">
+            </a>
+            <a href="lembaga.html" class="footer-logo-chip" title="BMKG Sumatera Selatan">
+              <img src="https://sih3.bbwssumatera8.id/img/logo_bmkg.webp" alt="Logo BMKG" width="26" height="26" loading="lazy">
+            </a>
+            <a href="lembaga.html" class="footer-logo-chip" title="Dinas PSDA Provinsi Sumatera Selatan">
+              <img src="https://sih3.bbwssumatera8.id/img/sumsel-flag.webp" alt="Logo Provinsi Sumatera Selatan" width="26" height="26" loading="lazy">
+            </a>
+            <a href="lembaga.html" class="footer-logo-chip" title="BPDAS Musi">
+              <img src="https://sih3.bbwssumatera8.id/img/logo_kemenhut.png" alt="Logo Kementerian Kehutanan" width="26" height="26" loading="lazy">
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-links-col">
+          <h2 class="footer-col-title">Navigasi Portal</h2>
+          <ul class="footer-link-list">
+            <li><a href="index.html#top">Beranda</a></li>
+            <li><a href="index.html#map-container">Peta Geospasial SIH3</a></li>
+            <li><a href="index.html#berita-kegiatan">Berita Kegiatan</a></li>
+            <li><a href="index.html#hidrologi">Monitoring Hidrologi</a></li>
+            <li><a href="index.html#hidrometeorologi">Prakiraan Cuaca BMKG</a></li>
+            <li><a href="index.html#hidrogeologi">Cekungan Air Tanah (CAT)</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links-col">
+          <h2 class="footer-col-title">Tentang &amp; Sekretariat</h2>
+          <ul class="footer-link-list">
+            <li><a href="about.html">Portal SIH3 MSBL</a></li>
+            <li><a href="lembaga.html">Lembaga Pengelola</a></li>
+            <li><a href="sekretariat.html">Sekretariat Pengelola</a></li>
+          </ul>
+          <address class="footer-address">
+            <p>Jl. Soekarno Hatta No. 869, Kec. Alang-Alang Lebar, Kota Palembang, Sumatera Selatan 30114</p>
+            <p>
+              <a href="tel:+628117887443">+62 811 788 7443</a> ·
+              <a href="mailto:tkpsdawsmsbl@gmail.com">tkpsdawsmsbl@gmail.com</a>
+            </p>
+          </address>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">
+          SIH3 MSBL &copy; 2026 — Sistem Informasi Hidrologi, Hidrometeorologi, dan Hidrogeologi
+        </p>
+        <div class="footer-bottom-links">
+          <a href="about.html">Tentang</a>
+          <a href="sekretariat.html">Sekretariat</a>
+          <a href="login.html" class="footer-admin-btn" title="Admin" aria-label="Login Admin Pengelola Data">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="7" cy="10" r="3.5"/>
+              <path d="M10.5 10H18"/>
+              <path d="M15 10v2.5"/>
+              <path d="M17.5 10v2"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Tombol Kembali ke Atas -->
+  <button type="button" id="back-to-top" class="back-to-top" aria-label="Kembali ke atas halaman" hidden>
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M10 15.5V4.5"/>
+      <path d="m5.5 9 4.5-4.5L14.5 9"/>
+    </svg>
+  </button>
+
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+  <script defer src="assets/js/protocol-guard.js"></script>
+  <script type="module" src="assets/js/app.js"></script>
+  <script type="module" src="assets/js/map.js"></script>
+  <script type="module" src="assets/js/news.js"></script>
+  <script type="module" src="assets/js/h3.js"></script>
+</body>
+</html>
