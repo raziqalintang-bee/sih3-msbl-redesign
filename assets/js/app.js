@@ -249,3 +249,43 @@ if (backToTopBtn) {
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
 }
+
+// Toggle Dark / Light Mode (default selalu Light Mode saat pertama kali dibuka)
+const themeToggleBtn = document.getElementById("theme-toggle");
+const colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
+const THEME_KEY = "color-scheme";
+
+function getStoredScheme() {
+  try {
+    return localStorage.getItem(THEME_KEY) === "dark" ? "dark" : "light";
+  } catch {
+    return "light";
+  }
+}
+
+function applyScheme(scheme) {
+  if (colorSchemeMeta) {
+    colorSchemeMeta.content = scheme === "dark" ? "dark" : "light";
+  }
+}
+
+if (themeToggleBtn && colorSchemeMeta) {
+  themeToggleBtn.addEventListener("click", () => {
+    const isDark = colorSchemeMeta.content === "dark";
+    const target = isDark ? "light" : "dark";
+
+    try {
+      if (target === "dark") localStorage.setItem(THEME_KEY, "dark");
+      else localStorage.removeItem(THEME_KEY);
+    } catch {
+      // Tetap terapkan tema di halaman meski storage diblokir
+    }
+    applyScheme(target);
+  });
+
+  window.addEventListener("storage", (event) => {
+    if (event.key === THEME_KEY) {
+      applyScheme(getStoredScheme());
+    }
+  });
+}

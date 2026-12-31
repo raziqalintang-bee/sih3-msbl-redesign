@@ -3,6 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("color-scheme") === "dark" ? "dark" : "light";
+    } catch {}
+  </script>
   <title>Sekretariat | SIH3 MSBL</title>
   <meta name="description" content="Kontak dan lokasi Sekretariat Pengelola SIH3 Wilayah Sungai Musi-Sugihan-Banyuasin-Lemau (WS MSBL) di Palembang.">
   <meta name="theme-color" content="#0f2a56">
@@ -75,6 +81,27 @@
         </ul>
 
         <div class="header-actions">
+          <button
+            class="theme-toggle"
+            type="button"
+            id="theme-toggle"
+            title="Ubah mode terang / gelap"
+          >
+            <span class="theme-option--dark">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
+              </svg>
+              <span class="sr-only">Beralih ke mode gelap</span>
+            </span>
+            <span class="theme-option--light">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+              </svg>
+              <span class="sr-only">Beralih ke mode terang</span>
+            </span>
+          </button>
+
           <button
             class="ews-button"
             type="button"

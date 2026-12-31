@@ -1,4 +1,6 @@
 :root {
+  color-scheme: light;
+
   --navy-950: #091b3a;
   --navy-900: #0f2a56;
   --navy-850: #12284c;
@@ -23,12 +25,18 @@
 
   --surface-white: #ffffff;
   --surface-subtle: #f8fafc;
+  --surface-card: #ffffff;
+  --surface-well: #f1f5f9;
+  --surface-hover: #f1f5f9;
   --border-subtle: #e2e8f0;
   --border-strong: #cbd5e1;
 
   --text-primary: #0f172a;
   --text-secondary: #334155;
   --text-muted: #64748b;
+  --text-heading: #091b3a;
+  --link-accent: #1d4ed8;
+  --link-accent-hover: #1e40af;
 
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
@@ -36,6 +44,51 @@
   --header-height: 4.25rem; /* 68px */
   --container-max: 80rem;   /* 1280px */
   --target-size: 24px;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+  --surface-white: #091325;
+  --surface-subtle: #0f1d35;
+  --surface-card: #12233f;
+  --surface-well: #0a162b;
+  --surface-hover: #1a3054;
+  --border-subtle: #203658;
+  --border-strong: #324f7c;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-heading: #f8fafc;
+  --link-accent: #60a5fa;
+  --link-accent-hover: #93c5fd;
+  --safe-green: #4ade80;
+  --safe-bg: #0a2e22;
+  --safe-border: #166534;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --surface-white: light-dark(#ffffff, #091325);
+    --surface-subtle: light-dark(#f8fafc, #0f1d35);
+    --surface-card: light-dark(#ffffff, #12233f);
+    --surface-well: light-dark(#f1f5f9, #0a162b);
+    --surface-hover: light-dark(#f1f5f9, #1a3054);
+    --border-subtle: light-dark(#e2e8f0, #203658);
+    --border-strong: light-dark(#cbd5e1, #324f7c);
+    --text-primary: light-dark(#0f172a, #f8fafc);
+    --text-secondary: light-dark(#334155, #cbd5e1);
+    --text-muted: light-dark(#64748b, #94a3b8);
+    --text-heading: light-dark(#091b3a, #f8fafc);
+    --link-accent: light-dark(#1d4ed8, #60a5fa);
+    --link-accent-hover: light-dark(#1e40af, #93c5fd);
+    --safe-green: light-dark(#15803d, #4ade80);
+    --safe-bg: light-dark(#ecfdf3, #0a2e22);
+    --safe-border: light-dark(#bbf7d0, #166534);
+  }
 }
 
 @media (pointer: coarse) {
@@ -4221,4 +4274,590 @@ li {
   .nav-link[aria-current="page"] {
     outline: 2px solid Highlight;
   }
+}
+
+
+/* ==========================================================================
+   DARK MODE TOGGLE & HIGH-CONTRAST DARK THEME (Modern Web Guidance)
+   ========================================================================== */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Tombol Toggle Mode Terang / Gelap di Navbar */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.35rem;
+  block-size: 2.35rem;
+  padding: 0;
+  border-radius: 9999px;
+  border: 1px solid light-dark(rgba(15, 23, 42, 0.14), rgba(148, 163, 184, 0.32));
+  background: light-dark(#f1f5f9, #172b4d);
+  color: light-dark(#0f2a56, #f6b10a);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+.theme-toggle:hover {
+  background: light-dark(#e2e8f0, #203966);
+  border-color: light-dark(rgba(15, 23, 42, 0.25), rgba(246, 177, 10, 0.55));
+  transform: translateY(-1px);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--amber-500);
+  outline-offset: 2px;
+}
+
+.theme-toggle svg {
+  inline-size: 1.12rem;
+  block-size: 1.12rem;
+}
+
+.theme-toggle .theme-option--light {
+  display: none;
+}
+
+.theme-toggle .theme-option--dark {
+  display: inline-flex;
+  align-items: center;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle .theme-option--dark {
+  display: none;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle .theme-option--light {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Penyesuaian warna permukaan, teks, badge, peta & modal untuk kontras tinggi (WCAG AA/AAA) */
+@supports (color: light-dark(white, black)) {
+  html {
+    accent-color: light-dark(#1d4ed8, #f6b10a);
+    scrollbar-color: light-dark(#94a3b8, #3b5888) light-dark(#f1f5f9, #091325);
+  }
+
+  /* 1. Floating Capsule Navbar & Dropdowns */
+  .header-pill {
+    background-color: light-dark(rgba(255, 255, 255, 0.96), rgba(11, 24, 46, 0.93));
+    border-color: light-dark(rgba(15, 23, 42, 0.08), rgba(148, 163, 184, 0.24));
+    box-shadow: light-dark(
+      0 12px 32px -12px rgba(9, 27, 58, 0.22),
+      0 16px 40px -10px rgba(0, 0, 0, 0.62)
+    );
+  }
+
+  .site-header.is-scrolled .header-pill {
+    background-color: light-dark(rgba(255, 255, 255, 0.99), rgba(11, 24, 46, 0.98));
+  }
+
+  .nav-link,
+  .dropdown-trigger {
+    color: light-dark(#1e293b, #e2e8f0);
+  }
+
+  .nav-link:hover,
+  .nav-link[aria-current="page"],
+  .dropdown-trigger:hover {
+    color: light-dark(#091b3a, #ffffff);
+    background-color: light-dark(rgba(15, 42, 86, 0.05), rgba(148, 163, 184, 0.14));
+  }
+
+  .site-header.is-wide .nav-link[aria-current="page"] {
+    background-color: transparent;
+  }
+
+  .menu-button {
+    background-color: light-dark(#f1f5f9, #172b4d);
+    border-color: light-dark(rgba(15, 23, 42, 0.12), rgba(148, 163, 184, 0.28));
+    color: light-dark(#0f2a56, #f8fafc);
+  }
+
+  .menu-button:hover {
+    background-color: light-dark(#e2e8f0, #203966);
+    color: light-dark(#091b3a, #ffffff);
+  }
+
+  .site-menu,
+  .site-header.is-wide .dropdown-list,
+  .ews-popover,
+  .map-filter-popover,
+  .map-search-results {
+    background-color: var(--surface-card);
+    border-color: var(--border-strong);
+    color: var(--text-primary);
+    box-shadow: light-dark(
+      0 20px 44px -16px rgba(9, 27, 58, 0.24),
+      0 24px 56px -12px rgba(0, 0, 0, 0.72)
+    );
+  }
+
+  .dropdown-item-title,
+  .ews-popover-title {
+    color: var(--text-heading);
+  }
+
+  .dropdown-item:hover {
+    background-color: var(--surface-hover);
+  }
+
+  /* 2. Section Surfaces, Eyebrow & Headings */
+  .map-section,
+  .news-section,
+  .h3-section--white {
+    background-color: var(--surface-white);
+  }
+
+  .h3-section--subtle,
+  .subpage-body {
+    background-color: var(--surface-subtle);
+  }
+
+  .section-eyebrow,
+  .sec-overline,
+  .cat-popup-kicker {
+    color: light-dark(#2563eb, #60a5fa);
+  }
+
+  .section-title,
+  .news-card > header h3,
+  .news-dialog-title,
+  .hydro-card-name,
+  .hydro-reading-value,
+  .bmkg-card-title,
+  .bmkg-lightbox-title,
+  .forecast-subtitle,
+  .weather-city,
+  .weather-temp,
+  .cat-card-title-wrap,
+  .cat-card-title-wrap strong,
+  .cat-directory-head h3,
+  .cat-dir-name,
+  .cat-popup-title,
+  .cat-popup-area strong,
+  .about-lead-card h2,
+  .about-kpi-item strong,
+  .about-pillar-card h3,
+  .about-next-card strong,
+  .agency-name,
+  .sec-card h2,
+  .sec-map-head h2,
+  .login-card h1,
+  .st-popup-title,
+  .das-popup-title,
+  .das-area-strip div strong,
+  .search-result-name,
+  .map-legend-header,
+  .legend-item strong,
+  .news-source-note strong,
+  .hydro-meta-note strong,
+  .meteo-updated-pill strong,
+  .form-field label {
+    color: var(--text-heading);
+  }
+
+  /* 3. Cards & Panels */
+  .map-toolbar,
+  .news-card,
+  .news-empty-card,
+  .hydro-card,
+  .bmkg-image-card,
+  .weather-card,
+  .cat-map-card,
+  .cat-directory-card,
+  .about-lead-card,
+  .about-emblem-card,
+  .about-pillar-card,
+  .about-next-card,
+  .agency-card,
+  .sec-card,
+  .sec-map-card,
+  .login-card {
+    background-color: var(--surface-card);
+    border-color: var(--border-subtle);
+  }
+
+  .weather-card:hover,
+  .about-next-card:hover {
+    background-color: light-dark(#ffffff, #172d50);
+    border-color: light-dark(var(--border-strong), #44689e);
+  }
+
+  .news-card > img,
+  .news-dialog-image,
+  .map-canvas-wrap,
+  .cat-map-canvas-wrap {
+    background-color: var(--surface-well);
+  }
+
+  /* 4. Inputs, Filter Controls & Secondary Buttons */
+  .map-search-input,
+  .filter-popover-search,
+  .hydro-search-input,
+  .form-input {
+    background-color: var(--surface-well);
+    border-color: var(--border-strong);
+    color: var(--text-primary);
+  }
+
+  .map-search-input:focus,
+  .filter-popover-search:focus,
+  .hydro-search-input:focus,
+  .form-input:focus {
+    background-color: light-dark(#ffffff, #0d1d38);
+    border-color: light-dark(#1d4ed8, #60a5fa);
+    color: var(--text-primary);
+  }
+
+  .map-search-input::placeholder,
+  .filter-popover-search::placeholder,
+  .hydro-search-input::placeholder,
+  .form-input::placeholder {
+    color: var(--text-muted);
+  }
+
+  .filter-btn,
+  .bmkg-zoom-btn,
+  .hydro-more-btn,
+  .cat-reset-btn,
+  .sec-btn-secondary,
+  .map-reset-btn,
+  .map-utility-btn,
+  .news-dialog-close {
+    background-color: var(--surface-well);
+    border-color: var(--border-strong);
+    color: var(--text-primary);
+  }
+
+  .filter-btn:hover,
+  .bmkg-zoom-btn:hover,
+  .hydro-more-btn:hover,
+  .cat-reset-btn:hover,
+  .sec-btn-secondary:hover,
+  .map-reset-btn:hover,
+  .map-utility-btn:hover,
+  .news-dialog-close:hover,
+  .map-search-clear:hover,
+  .password-toggle:hover,
+  .filter-mini-action:hover {
+    background-color: var(--surface-hover);
+    border-color: light-dark(#94a3b8, #4d73ab);
+    color: var(--text-heading);
+  }
+
+  .filter-btn.is-filtered {
+    background-color: light-dark(#eff6ff, #16315e);
+    border-color: light-dark(#2563eb, #60a5fa);
+    color: light-dark(#1d4ed8, #93c5fd);
+  }
+
+  .filter-group-label svg,
+  .meteo-updated-pill svg {
+    color: var(--link-accent);
+  }
+
+  /* 5. Tabs & Segmented Pills */
+  .news-filter-tabs,
+  .period-tabs,
+  .hydro-reading-box,
+  .about-kpi-item,
+  .das-area-strip,
+  .das-empty-note,
+  .meteo-updated-pill,
+  .map-count-pill {
+    background-color: var(--surface-well);
+    border-color: var(--border-subtle);
+    color: var(--text-secondary);
+  }
+
+  .map-count-pill strong {
+    color: var(--text-heading);
+  }
+
+  .hydro-tab {
+    background-color: var(--surface-card);
+    border-color: var(--border-subtle);
+    color: var(--text-secondary);
+  }
+
+  .hydro-tab:hover,
+  .news-tab:hover,
+  .period-tab:hover {
+    color: var(--text-heading);
+  }
+
+  .hydro-tab-count,
+  .type-check-count,
+  .cat-directory-head span {
+    background-color: light-dark(#e2e8f0, #1c3459);
+    color: light-dark(#0f2a56, #e2e8f0);
+  }
+
+  .news-tab.is-active,
+  .hydro-tab.is-active,
+  .period-tab.is-active {
+    background-color: light-dark(#0f2a56, #f6b10a);
+    border-color: light-dark(#0f2a56, #f6b10a);
+    color: light-dark(#ffffff, #091b3a);
+  }
+
+  .hydro-tab.is-active .hydro-tab-count {
+    background-color: light-dark(rgba(255, 255, 255, 0.2), rgba(9, 27, 58, 0.18));
+    color: light-dark(#ffffff, #091b3a);
+  }
+
+  /* 6. Badges, Status Pills, Links & Chips */
+  .status-pill--normal {
+    background-color: var(--safe-bg);
+    border-color: var(--safe-border);
+    color: var(--safe-green);
+  }
+
+  .status-pill--waspada,
+  .st-type-badge--aws {
+    background-color: light-dark(#fffbeb, #332208);
+    border-color: light-dark(#fde68a, #854d0e);
+    color: light-dark(#b45309, #fbbf24);
+  }
+
+  .status-pill--siaga {
+    background-color: light-dark(#fff1f2, #381218);
+    border-color: light-dark(#fecdd3, #9f1239);
+    color: light-dark(#be123c, #fda4af);
+  }
+
+  .st-type-badge--awlr,
+  .news-badge--bbws,
+  .agency-role-badge,
+  .login-badge {
+    background-color: light-dark(#eff6ff, #132a52);
+    border-color: light-dark(#bfdbfe, #1e40af);
+    color: light-dark(#1d4ed8, #93c5fd);
+  }
+
+  .st-type-badge--arr,
+  .news-badge--bmkg,
+  .cat-selected-chip {
+    background-color: light-dark(#ecfeff, #0c2f3e);
+    border-color: light-dark(#a5f3fc, #155e75);
+    color: light-dark(#0e7490, #67e8f9);
+  }
+
+  .weather-icon-wrap {
+    background-color: var(--surface-well);
+    border-color: var(--border-subtle);
+  }
+
+  .weather-icon--rain {
+    color: light-dark(#0284c7, #38bdf8);
+  }
+
+  .weather-icon--sun {
+    color: light-dark(#d97706, #fbbf24);
+  }
+
+  .weather-icon--cloud {
+    color: light-dark(#475569, #cbd5e1);
+  }
+
+  .news-read-btn,
+  .news-ext-link,
+  .hydro-map-jump-btn,
+  .about-pillar-card a,
+  .about-next-arrow,
+  .sec-info-list dd a,
+  .login-back-link a {
+    color: var(--link-accent);
+  }
+
+  .news-read-btn:hover,
+  .news-ext-link:hover,
+  .hydro-map-jump-btn:hover,
+  .about-pillar-card a:hover,
+  .sec-info-list dd a:hover,
+  .login-back-link a:hover {
+    color: var(--link-accent-hover);
+  }
+
+  .hydro-map-jump-btn:hover {
+    background-color: light-dark(#eff6ff, #16315e);
+  }
+
+  .agency-link-chip {
+    background-color: var(--surface-well);
+    border-color: var(--border-subtle);
+    color: var(--link-accent);
+  }
+
+  .agency-link-chip:hover {
+    background-color: var(--surface-hover);
+    border-color: var(--link-accent);
+    color: var(--link-accent-hover);
+  }
+
+  .agency-logo-box {
+    background-color: #ffffff;
+    border-color: var(--border-subtle);
+  }
+
+  .login-feedback {
+    background-color: light-dark(#eff6ff, #132a52);
+    border-color: light-dark(#bfdbfe, #1e40af);
+    color: light-dark(#1e3a8a, #dbeafe);
+  }
+
+  /* 7. Lists, Tables, Modals & Map Overlays */
+  .type-check-row:hover,
+  .filter-option-btn:hover,
+  .search-result-btn:hover,
+  .search-result-btn:focus-visible,
+  .cat-dir-btn:hover,
+  .das-table tbody tr:hover {
+    background-color: var(--surface-hover);
+  }
+
+  .filter-option-btn.is-selected,
+  .cat-dir-btn.is-selected {
+    background-color: light-dark(#eff6ff, #16315e);
+    color: light-dark(#1d4ed8, #93c5fd);
+  }
+
+  .das-table th {
+    background-color: var(--surface-well);
+    color: var(--text-secondary);
+  }
+
+  .map-legend,
+  .map-lock-pill {
+    background-color: light-dark(rgba(255, 255, 255, 0.96), rgba(11, 24, 46, 0.94));
+    border-color: var(--border-strong);
+    color: var(--text-primary);
+  }
+
+  .map-lock-pill:hover {
+    background-color: light-dark(#ffffff, #172b4d);
+    color: var(--text-heading);
+  }
+
+  .map-lock-pill.is-unlocked {
+    color: light-dark(#0f2a56, #60a5fa);
+  }
+
+  .ws-map .leaflet-popup-content-wrapper,
+  .ws-map .leaflet-popup-tip,
+  .cat-map .leaflet-popup-content-wrapper,
+  .cat-map .leaflet-popup-tip,
+  .sec-map-el .leaflet-popup-content-wrapper,
+  .sec-map-el .leaflet-popup-tip,
+  .leaflet-popup-content-wrapper,
+  .leaflet-popup-tip {
+    background-color: var(--surface-card);
+    color: var(--text-primary);
+  }
+
+  .leaflet-bar {
+    border-color: var(--border-strong);
+  }
+
+  .leaflet-bar a,
+  .leaflet-bar a:hover {
+    background-color: var(--surface-card);
+    color: var(--text-primary);
+    border-bottom-color: var(--border-subtle);
+  }
+
+  .leaflet-bar a:hover {
+    background-color: var(--surface-hover);
+    color: var(--text-heading);
+  }
+
+  .leaflet-control-attribution {
+    background: light-dark(rgba(255, 255, 255, 0.85), rgba(9, 19, 37, 0.88)) !important;
+    color: var(--text-secondary);
+  }
+
+  .leaflet-control-attribution a {
+    color: var(--link-accent);
+  }
+
+  /* Teks & pin putih yang selalu berada di atas latar gelap (Hero, Banner Subpage, Footer, Pin Peta, Back-to-Top) */
+  .skip-link,
+  .hero,
+  .hero-title-white,
+  .subpage-banner,
+  .subpage-title,
+  .breadcrumb a:hover,
+  .footer-wordmark,
+  .footer-col-title,
+  .footer-bottom-links > a:hover,
+  .back-to-top {
+    color: #ffffff;
+  }
+
+  .sih3-pin {
+    border-color: #ffffff;
+    color: #ffffff;
+  }
+
+  .map-lock-pill.is-unlocked {
+    background-color: light-dark(#0f2a56, #1d4ed8);
+    border-color: light-dark(#0f2a56, #60a5fa);
+    color: #ffffff;
+  }
+
+  .news-dialog,
+  .bmkg-lightbox {
+    background-color: var(--surface-card);
+    border-color: var(--border-strong);
+    color: var(--text-primary);
+  }
+
+  .news-dialog-topbar,
+  .news-dialog-footer {
+    background-color: var(--surface-subtle);
+    border-color: var(--border-subtle);
+  }
+
+  /* Citra resmi BMKG tetap dipertahankan warna aslinya agar skala meteorologi akurat */
+  .bmkg-figure-trigger,
+  .bmkg-figure-trigger img {
+    background-color: #ffffff;
+  }
+
+  .login-submit,
+  .sec-btn-primary,
+  .news-dialog-done-btn {
+    background-color: light-dark(#0f2a56, #f6b10a);
+    color: light-dark(#ffffff, #091b3a);
+  }
+
+  .login-submit:hover:not(:disabled),
+  .sec-btn-primary:hover,
+  .news-dialog-done-btn:hover {
+    background-color: light-dark(#173970, #fbbf24);
+  }
+
+  .back-to-top {
+    background-color: light-dark(#0f2a56, #173363);
+    border: 1px solid light-dark(rgba(255, 255, 255, 0.22), rgba(246, 177, 10, 0.55));
+  }
+}
+
+/* Redupkan sedikit tile OpenStreetMap di Dark Mode agar nyaman di mata tanpa mengubah warna marker & poligon */
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .leaflet-tile-pane {
+  filter: brightness(0.76) contrast(1.08) saturate(0.85);
 }
